@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iheb Sellami: Python backends with guardrails</title>
+  <meta name="description" content="I build reliable Python backends that put guardrails around messy real-world inputs and unpredictable LLM outputs. Junior backend / AI engineer, Tunis.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav class="wrap nav">
+    <a class="brand" href="#">Iheb Sellami</a>
+    <span class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></span>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Junior backend &amp; AI engineer · Tunis, Tunisia · open to remote</p>
+  <h1>I build reliable Python backends that put guardrails around messy real-world inputs and unpredictable LLM outputs.</h1>
+  <p class="lead">Every project below is public, tested, and comes with the evidence: test runs, failure probes, and an honest log of what broke.</p>
+  <p class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="mailto:ihebsellami6@gmail.com?subject=Technical%20call">Email me for a technical call</a></p>
+</section>
+
+<section id="work" class="wrap">
+  <h2>Work</h2>
+
+  <article class="case featured">
+    <p class="tag">Capstone · FastAPI · SQLite · background jobs</p>
+    <h3>Lead-capture widget platform</h3>
+    <div class="beats">
+      <div><h4>The problem</h4><p>Small businesses and content sites want a signup form on any webpage without building a backend for it. The form lives on someone else's site, so it gets bots, floods, and broken input from strangers.</p></div>
+      <div><h4>What I did</h4><p>A one-line embed that collects leads safely: per-IP and per-widget rate limits, a honeypot for bots, strict validation that always answers with clean JSON errors, and duplicate-safe resubmits. The confirmation email and webhook run as background jobs with retries and an alert, and the geo lookup falls back from one provider to another and then to none. A slow or dead third party never makes a real visitor wait on a spinner or see an error.</p></div>
+      <div><h4>What came of it</h4><p>18 passing tests and all six acceptance probes proven against the live server. The bug that taught me most: every submit returned 500 the first time the real server ran, because of a database connection shared across threads. The tests had passed, but the full request path hadn't.</p></div>
+    </div>
+    <p class="proof"><a href="https://github.com/SH-data-221/flyrank-capstone-widget-platform">Code</a> · <a href="https://github.com/SH-data-221/flyrank-capstone-widget-platform/blob/main/EVIDENCE.md">Evidence</a> · <a href="https://github.com/SH-data-221/flyrank-capstone-widget-platform/blob/main/BUILDLOG.md">Build log</a></p>
+  </article>
+
+  <article class="case featured">
+    <p class="tag">LLM in production code · Gemini · evals</p>
+    <h3>LLM enrichment endpoint</h3>
+    <div class="beats">
+      <div><h4>The problem</h4><p>Turn messy book details into clean, structured classifications with an LLM, without letting a malformed AI answer break the rest of the application.</p></div>
+      <div><h4>What I did</h4><p>I treated the model like an unreliable external dependency. Every answer is validated, borderline answers get one cheap repair attempt, and bad ones are quarantined. A kill switch cuts all LLM calls at once if the provider fails or costs spike. A bad key fails fast with a clear error instead of hanging.</p></div>
+      <div><h4>What came of it</h4><p>An eval set scored 7/8, then 8/8 after one prompt change (versioned, so the two can be compared). Most of the time went into provider hiccups (404s, 503s, key problems) and the last edge case, not into writing the prompt.</p></div>
+    </div>
+    <p class="proof"><a href="https://github.com/SH-data-221/flyrank-be07-llm-enrich">Code</a></p>
+  </article>
+
+  <div class="grid">
+    <article class="case">
+      <p class="tag">Playwright · SQL · idempotency</p>
+      <h3>PDF report generator</h3>
+      <p><b>Problem:</b> teams need clean, shareable PDF reports built automatically from backend data, not by hand.</p>
+      <p><b>What I did:</b> one SQL aggregation feeds an HTML template that headless Chromium prints to A4. Print CSS repeats the table header on every page and never slices a row across a page break. Asking twice on the same day returns the same report instead of building a duplicate.</p>
+      <p><b>Lesson:</b> layout edge cases (long strings, big tables) can silently ruin pagination unless you test with real, messy data.</p>
+      <p class="proof"><a href="https://github.com/SH-data-221/flyrank-be08-pdf-report-generator">Code</a></p>
+    </article>
+    <article class="case">
+      <p class="tag">Scraping · caching · validation</p>
+      <h3>Polite web scraper</h3>
+      <p><b>Problem:</b> collect structured data from a public site without hammering it or breaking on bad pages.</p>
+      <p><b>What I did:</b> an honest user-agent, at least 0.6 s between requests, timeouts, one retry only for timeouts and 5xx, never for 404 or 403, and a local cache so a re-run doesn't touch the network. Every record is schema-validated, and each run writes a report.</p>
+      <p><b>Lesson:</b> most of scraping is defensive engineering, not parsing HTML.</p>
+      <p class="proof"><a href="https://github.com/SH-data-221/flyrank-be05-polite-scraper">Code</a></p>
+    </article>
+    <article class="case">
+      <p class="tag">Foundations · REST · SQLite</p>
+      <h3>Task API: memory, then SQLite</h3>
+      <p>In memory, everything vanishes on restart and the data is forgiving. Moving to SQLite forced real persistence, explicit schemas, and proper ID and state handling across requests and restarts.</p>
+      <p class="proof"><a href="https://github.com/SH-data-221/flyrank-be01-task-api">v1</a> · <a href="https://github.com/SH-data-221/flyrank-be02-task-api-sqlite">v2</a></p>
+    </article>
+  </div>
+
+  <h2 class="sub">Beyond the internship</h2>
+  <ul class="beyond">
+    <li><b>AI tutor for Tunisian 9th graders</b> (in progress): Next.js, Supabase pgvector, Python RAG, with Tunisian Derja support, to help students prepare for the national exam.</li>
+    <li><b>Studies:</b> L2 Applied Mathematics &amp; Data Science (FST Tunis); B.S. Computer Science, 3rd year (University of the People); DataCamp Associate Data Scientist; WorldQuant Applied Data Science Lab.</li>
+    <li><b>Before software:</b> Master's in Common Law (2022); international OEM procurement; coordination of EU-funded regional projects.</li>
+    <li><b>Languages:</b> Arabic, French, English.</li>
+  </ul>
+</section>
+
+<section id="about" class="wrap about">
+  <h2>About</h2>
+  <p>I'm Iheb Sellami, a backend and AI engineering intern based in Tunis, Tunisia. I study Applied Mathematics and Data Science at FST Tunis alongside a B.S. in Computer Science at University of the People. I focus on Python backends, API design, and reliable guardrails around LLM workflows.</p>
+  <p>Before software and data, I completed a Master's in Common Law and worked in project coordination and international procurement. That made me obsessive about clear rules, edge cases, and systems that don't break under pressure.</p>
+  <p>I'm looking for a junior backend or AI engineering role where I can ship dependable services and keep growing with a strong technical team.</p>
+</section>
+
+<section id="contact" class="wrap contact">
+  <h2>Let's talk</h2>
+  <p>Pick a repo above, read the code, then email me to set up a technical call. I'm happy to walk through any decision in it.</p>
+  <p class="cta"><a class="btn" href="mailto:ihebsellami6@gmail.com?subject=Technical%20call">ihebsellami6@gmail.com</a><a class="btn ghost" href="https://github.com/SH-data-221">GitHub</a></p>
+</section>
+</main>
+
+<footer class="wrap foot"><p>© 2026 Iheb Sellami · Tunis · Built during the FlyRank AI Internship, with AI as a tool and every claim checkable in the linked repos.</p></footer>
+</body>
+</html>
