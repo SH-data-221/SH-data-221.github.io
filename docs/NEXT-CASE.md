@@ -31,7 +31,7 @@ It fits the proof statement directly: guardrails around unpredictable LLM output
 
 ## The reminder
 A recurring Google Calendar event, **"Portfolio: add the next case study"**, on the first Saturday of every month at 10:00,
-starting **6 February 2027** (after the January exams). It sends a popup and an email reminder. Each time: either add a
+starting **6 February 2027** (after the January exams). It sends a popup and an email reminder. Evidence: [screenshot](reminder.jpg). Each time: either add a
 case, or write one line in this file about why not yet.
 
 ## The build context, preserved
